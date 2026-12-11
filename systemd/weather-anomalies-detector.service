@@ -4,5 +4,5 @@ Description=Detects drastic hourly weather changes
 [Service]
 User=<user>
 WorkingDirectory=%h/anomalies-detection
-ExecStart=./.venv/bin/python3 zscore.py
+ExecStart=./%h/anomalies-detection/.venv/bin/python3 zscore.py
 Environment="MEASUREMENT_DAYS=15" "LAST_HOURS=2" "ABSZ_THRESHOLD=2.5" "DATA_URL=http://srv.local:4567/get-latest" "WH_URL="
