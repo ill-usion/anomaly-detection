@@ -10,5 +10,5 @@ A large absolute score indicates a drastic weather change.
 - `MEASUREMENT_DAYS`: How many days to consider.
 - `LAST_HOURS`: Used to compute the z-score for the specified hours.
 - `ABSZ_THRESHOLD`: Absolute z-score threshold that signals a change.
-- `DATA_URL`: Weather data server url hosted under [weather-data-collector](https://github.com/ill-usion/weather-data-collector).
+- `DATA_URL`: Weather data server url hosted under [weather-data-collector](https://github.com/ill-usion/weather-data-collector/tree/main/server).
 - `WH_URL`: Discord webhook url for notifications.
