@@ -79,9 +79,9 @@ def post_results(wh_url: str, title: str, barplot: io.BytesIO(), fields: dict = 
 
 
 def main():
-    days = os.getenv("MEASUREMENT_DAYS", 15)
-    last_dh = os.getenv("LAST_HOURS", 2)
-    absz_thresh = os.getenv("ABSZ_THRESHOLD", 2.5)
+    days = int(os.getenv("MEASUREMENT_DAYS", 15))
+    last_dh = int(os.getenv("LAST_HOURS", 2))
+    absz_thresh = float(os.getenv("ABSZ_THRESHOLD", 2.5))
     DATA_URL = os.getenv("DATA_URL", None)
     WH_URL = os.getenv("WH_URL", None)
 
@@ -113,7 +113,7 @@ def main():
 
     if (zmed.abs() < absz_thresh).all():
         now_fmt = now.strftime("%Y-%m-%d %H:%M:%S")
-        print("[{now_fmt}] No anomalies detected")
+        print(f"[{now_fmt}] No anomalies detected")
         return
 
     fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(10, 10))
