@@ -12,6 +12,7 @@ A large absolute score indicates a drastic weather change.
 - `ABSZ_THRESHOLD`: Absolute z-score threshold that signals a change.
 - `DATA_URL`: Weather data server url hosted under [weather-data-collector](https://github.com/ill-usion/weather-data-collector/tree/main/server).
 - `WH_URL`: Discord webhook url for notifications.
+- `DEBUG`: Enable debug mode.
 
 ### Systemd Service
 This project is run separately from the weather server.
