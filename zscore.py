@@ -6,6 +6,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from datetime import datetime, timedelta
 from discord_webhook import DiscordWebhook, DiscordEmbed
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 '''
@@ -84,12 +87,13 @@ def main():
     absz_thresh = float(os.getenv("ABSZ_THRESHOLD", 2.5))
     DATA_URL = os.getenv("DATA_URL", None)
     WH_URL = os.getenv("WH_URL", None)
+    DEBUG = os.getenv("DEBUG", False)
 
     if not DATA_URL:
         print("Error: no data url provided")
         return
 
-    if not WH_URL:
+    if not WH_URL and not DEBUG:
         print("Error: no webhook provided")
         return
 
@@ -111,7 +115,7 @@ def main():
     zmed = zmed[fields]
     mdiff = zmed * std[fields]
 
-    if (zmed.abs() < absz_thresh).all():
+    if not DEBUG and (zmed.abs() < absz_thresh).all():
         now_fmt = now.strftime("%Y-%m-%d %H:%M:%S")
         print(f"[{now_fmt}] No anomalies detected")
         return
@@ -143,16 +147,31 @@ def main():
     ax4.set_xlabel("Measurement")
     ax4.set_ylabel("Std.")
 
-    barplot = io.BytesIO()
-    plt.savefig(barplot, format="png")
-    barplot.seek(0)
+    if not DEBUG:
+        barplot = io.BytesIO()
+        plt.savefig(barplot, format="png")
+        barplot.seek(0)
 
-    fields = {
-        "Hour difference": last_dh,
-        "Hour datetime": lh.strftime("%Y-%m-%d %H:00"),
-        "|z| thresh": absz_thresh,
-    }
-    post_results(WH_URL, f"Hour {lh.hour}", barplot, fields)
+        fields = {
+            "Hour difference": last_dh,
+            "Hour datetime": lh.strftime("%Y-%m-%d %H:00"),
+            "|z| thresh": absz_thresh,
+        }
+        post_results(WH_URL, f"Hour {lh.hour}", barplot, fields)
+    else:
+        print(f"Target hour: {lh.strftime("%Y-%m-%d %H:00")}")
+
+        print("\nZ scores:")
+        print(zmed)
+
+        print("\nPast days mean:")
+        print(mean)
+
+        print("\nStandard deviation:")
+        print(std)
+
+        plt.show()
+
 
 
 if __name__ == "__main__":
