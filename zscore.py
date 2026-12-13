@@ -52,12 +52,14 @@ def score_last(data: pd.DataFrame, h: int = 2):
     pasth = datetime.now() - timedelta(hours=h)
 
     hourly = data[(data.index.hour == pasth.hour) & \
-                  (data.index.day != pasth.day) & \
-                  (data.index.month != pasth.month)]
+                  (data.index.day != pasth.day)]
+
     cmp_data = data[
         (data.index.hour == pasth.hour) & \
         (data.index.day == pasth.day) & \
         (data.index.month == pasth.month)]
+    print(hourly)
+    print(cmp_data)
 
     if len(cmp_data) == 0:
         return None
