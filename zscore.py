@@ -49,17 +49,24 @@ def clean_data(raw: pd.DataFrame):
 Calculates the Z score for the past `h` hour
 '''
 def score_last(data: pd.DataFrame, h: int = 2):
-    last_hour = datetime.now() - timedelta(hours=h)
+    pasth = datetime.now() - timedelta(hours=h)
 
-    # TODO add more constraints
-    hourly = data[(data.index.hour == last_hour.hour) & (data.index.day != last_hour.day)]
-    last_data = data[(data.index.hour == last_hour.hour) & (data.index.day == last_hour.day)]
+    hourly = data[(data.index.hour == pasth.hour) & \
+                  (data.index.day != pasth.day) & \
+                  (data.index.month != pasth.month)]
+    cmp_data = data[
+        (data.index.hour == pasth.hour) & \
+        (data.index.day == pasth.day) & \
+        (data.index.month == pasth.month)]
+
+    if len(cmp_data) == 0:
+        return None
     
     hmean = hourly.mean()
     hstd = hourly.std()
 
-    lastz = (last_data - hmean) / hstd
-    return last_hour, lastz, hmean, hstd
+    lastz = (cmp_data - hmean) / hstd
+    return pasth, lastz, hmean, hstd
 
 
 '''
@@ -106,7 +113,13 @@ def main():
     data = clean_data(data)
 
     now = datetime.now()
-    lh, z, mean, std = score_last(data, last_dh)
+    result = score_last(data, last_dh)
+
+    if result is None:
+        print(f"Error: no readings for the last hour {last_dh}.")
+        return
+
+    lh, z, mean, std = result
 
     zmed = z.median()
     fields = ["temp", "humidity", "pressure"]
